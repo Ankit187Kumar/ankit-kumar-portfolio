@@ -12,6 +12,7 @@ const capabilities = [
     description: "Immersive browser-based augmented reality experiences using image targets, SLAM tracking and WebGL.",
     tags: ["A-Frame", "8th Wall", "WebGL", "Image Tracking"],
     color: "#3d63d1",
+    filter: "AR / WEBAR",
   },
   {
     num: "02",
@@ -20,6 +21,7 @@ const capabilities = [
     description: "Interactive virtual environments and immersive applications built with Unity and spatial computing platforms.",
     tags: ["Unity", "C#", "Meta Quest", "6-DoF"],
     color: "#7c3aed",
+    filter: "VR",
   },
   {
     num: "03",
@@ -28,6 +30,7 @@ const capabilities = [
     description: "Touchscreen, camera and gesture-based interactive applications for exhibitions, kiosks and live events.",
     tags: ["MediaPipe", "OpenCV", "Kiosk", "Gesture Control"],
     color: "#0891b2",
+    filter: "INTERACTIVE",
   },
   {
     num: "04",
@@ -36,6 +39,7 @@ const capabilities = [
     description: "Web applications, dashboards, REST APIs and backend systems built for scale and reliability.",
     tags: ["React", "Node.js", "Express", "MongoDB"],
     color: "#3d63d1",
+    filter: "WEB",
   },
   {
     num: "05",
@@ -44,8 +48,11 @@ const capabilities = [
     description: "Computer vision systems, OCR pipelines, ETL data engineering and AI-assisted development workflows.",
     tags: ["TensorFlow", "PySpark", "OCR", "Azure"],
     color: "#7c3aed",
+    filter: "AI / DATA",
   },
 ];
+
+export const EXPLORE_FILTER_EVENT = "explore-filter-select";
 
 export default function Capabilities() {
   const ref = useRef(null);
@@ -85,6 +92,10 @@ export default function Capabilities() {
                 transition={{ duration: 0.6, delay: i * 0.08 }}
                 onMouseEnter={() => setHovered(cap.num)}
                 onMouseLeave={() => setHovered(null)}
+                onClick={() => {
+                  window.dispatchEvent(new CustomEvent(EXPLORE_FILTER_EVENT, { detail: cap.filter }));
+                  document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+                }}
                 className="group relative glass-card rounded-2xl p-6 cursor-pointer overflow-hidden"
                 style={{
                   border: `1px solid ${isHovered ? cap.color + "40" : "rgba(15,23,42,0.08)"}`,

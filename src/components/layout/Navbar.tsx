@@ -17,9 +17,11 @@ const navLinks = [
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
       const sections = ["hero", ...navLinks.map((l) => l.href.replace("#", ""))];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -47,12 +49,16 @@ export default function Navbar() {
         transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] as any }}
         className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-3xl"
       >
-        <div className="glass-dark flex items-center justify-between gap-1 rounded-full p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
+        <div
+          className={`glass-dark flex items-center justify-between gap-1 rounded-full p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.35)] transition-all duration-300 ${
+            scrolled ? "backdrop-blur-xl bg-black/40" : ""
+          }`}
+        >
           <button
             onClick={() => scrollTo("#hero")}
             className="ml-3 mr-1 text-[0.72rem] font-bold tracking-[0.08em] uppercase text-white whitespace-nowrap hover:text-white/80 transition-colors"
           >
-            Ankit Kumar
+            Ankit Chaudhary
           </button>
 
           <div className="hidden lg:flex items-center gap-1">
@@ -97,6 +103,13 @@ export default function Navbar() {
             >
               <Linkedin size={14} />
             </a>
+            <a
+              href="/resume/Ankit_Chaudhary_Resume.pdf"
+              download
+              className="hidden lg:inline-flex items-center rounded-full px-3 py-1.5 text-[0.7rem] font-medium tracking-wide text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              Resume
+            </a>
             <button
               onClick={() => scrollTo("#contact")}
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full py-1.5 pl-3.5 pr-1.5 text-[0.7rem] font-semibold tracking-wide transition-all hover:shadow-[0_0_18px_rgba(244,241,235,0.3)]"
@@ -138,6 +151,13 @@ export default function Navbar() {
                   {link.label}
                 </button>
               ))}
+              <a
+                href="/resume/Ankit_Chaudhary_Resume.pdf"
+                download
+                className="text-sm font-medium tracking-wide text-left py-2 border-b border-white/10 text-white/75 hover:text-white transition-colors"
+              >
+                Resume
+              </a>
               <div className="flex gap-4 pt-2">
                 <a
                   href="https://github.com/Ankit187Kumar"

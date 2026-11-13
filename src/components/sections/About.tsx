@@ -53,9 +53,10 @@ export default function About() {
             >
               <Image
                 src="/ankit-vr1.jpg"
-                alt="Ankit Kumar experiencing VR with Meta Quest"
+                alt="Ankit Chaudhary experiencing VR with Meta Quest"
                 fill
                 className="object-cover"
+                style={{ objectPosition: "50% 20%" }}
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
               <div
@@ -82,7 +83,7 @@ export default function About() {
           >
             <motion.div variants={fadeUp} className="space-y-4">
               <p className="text-base leading-relaxed" style={{ color: "#475569" }}>
-                I'm Ankit Kumar — a software developer and AR/VR engineer who bridges the gap
+                I'm Ankit Chaudhary — a software developer and AR/VR engineer who bridges the gap
                 between immersive spatial computing and practical engineering. From gesture-controlled
                 interactive installations to enterprise-grade web applications, I build things
                 that people actually experience.

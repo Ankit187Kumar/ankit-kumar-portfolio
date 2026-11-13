@@ -1,16 +1,97 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import ProjectModal, { type Project } from "@/components/ui/ProjectModal";
 import { getProjectArt } from "@/components/ui/ProjectArt";
 import HoverPreview from "@/components/ui/HoverPreview";
+import { EXPLORE_FILTER_EVENT } from "@/components/sections/Capabilities";
 
 const projects: Project[] = [
   {
-    id: "kiosk",
+    id: "tafear",
     num: "01",
+    title: "TAFE AR — INTERACTIVE TRACTOR PRODUCT EXPERIENCE",
+    category: "AUGMENTED REALITY • PRODUCT VIZ",
+    description: "Interactive AR product experience for the Massey Ferguson 8055 tractor, visualizing hidden components and features through digital overlays.",
+    longDescription: "TAFE AR is an interactive Augmented Reality product visualization experience built for the Massey Ferguson 8055 tractor. The experience combines real-world machinery with 3D AR content to visualize hidden mechanical components, product features, operator comfort, and agricultural attachments through interactive digital overlays.",
+    problem: "Traditional tractor demonstrations make it difficult to explain internal mechanical components, hidden systems, attachment mechanisms, and detailed product features without physically opening or demonstrating the machinery.",
+    solution: "Built an interactive AR product demonstration that layers digital 3D content directly onto the physical tractor. Users can explore internal components, bonnet and engine visualization, LED lighting, operator-area features, and agricultural implements through interactive AR animations, feature callouts, and holographic visual effects.",
+    userFlow: ["LAUNCH EXPERIENCE", "VIEW PHYSICAL TRACTOR", "AR CONTENT APPEARS", "EXPLORE TRACTOR FEATURES", "REVEAL INTERNAL COMPONENTS", "EXPLORE OPERATOR AREA", "VISUALIZE AGRICULTURAL IMPLEMENT", "VIEW FEATURE CALLOUTS", "REPLAY / EXPLORE AGAIN"],
+    architecture: ["Unity 3D + C# (AR Experience & Logic)", "AR Foundation (Tracking & Alignment)", "Blender (3D Asset Creation)", "Interactive Visualization (Component Reveals)", "3D Animation (Mechanical Movements)", "AR UI (Panels, Callouts, Navigation)", "VFX (Holographic Overlays, Glow, Scanning)", "Real-Time Rendering"],
+    techStack: ["Unity", "C#", "AR Foundation", "Blender"],
+    contribution: "AR / Interactive Experience Developer — developed the AR product experience, integrated 3D assets, implemented interactive feature visualization, created AR UI and navigation, worked on component animations and holographic VFX, and handled positioning and alignment of virtual elements with the physical tractor.",
+    challenges: "Creating an engaging AR experience while keeping virtual components accurately aligned with the physical tractor. Presenting complex mechanical systems in a simple, understandable way through 3D visualization, animation, interactive callouts and AR effects.",
+    result: "An immersive AR product demonstration that transforms the physical Massey Ferguson 8055 tractor into an interactive digital experience, enabling customers to explore hidden components, product features and agricultural attachments in an engaging way.",
+    tags: ["Unity", "C#", "AR Foundation", "Blender"],
+    color: "#dc2626",
+    previewImage: "/projects/tafear.png",
+    previewVideo: "/projects/TafeAR.mp4",
+  },
+  {
+    id: "vrtraining",
+    num: "02",
+    title: "VR TRAINING — IMMERSIVE TRAINING EXPERIENCE",
+    category: "VIRTUAL REALITY • TRAINING",
+    description: "Immersive VR training simulation letting users practice real-world industrial procedures in a controlled virtual environment.",
+    longDescription: "An immersive Virtual Reality training experience designed to simulate a real-world training environment. The project uses an interactive 3D environment to allow users to understand and practice training procedures in a controlled virtual space.",
+    problem: "Traditional training can require physical equipment, dedicated training spaces, repeated demonstrations, and controlled environments. This can make practical training expensive, time-consuming, and difficult to repeat.",
+    solution: "Developed a VR-based training environment where users can enter a simulated 3D environment and interact with training elements virtually. The experience focuses on guided interaction, realistic visualization, and practical learning through immersive simulation.",
+    userFlow: ["LAUNCH VR EXPERIENCE", "ENTER VIRTUAL ENVIRONMENT", "UNDERSTAND TRAINING AREA", "FOLLOW TRAINING INSTRUCTIONS", "INTERACT WITH VIRTUAL OBJECTS", "PERFORM TRAINING PROCEDURE", "COMPLETE TRAINING", "RESTART / REPEAT"],
+    architecture: ["Unity 3D + C# (VR Environment & Logic)", "Meta Quest (Target Hardware)", "XR Interaction Toolkit (VR Interaction)", "3D Animation (Process Demonstration)", "VR UI (Instructions & Navigation)", "Real-Time Rendering"],
+    techStack: ["Unity", "C#", "Meta Quest", "XR Interaction Toolkit"],
+    contribution: "VR / Interactive Experience Developer — developed the immersive VR training environment, integrated 3D assets, implemented interaction logic, created the training flow and UI, worked on animations, and optimized the experience for interactive VR usage.",
+    challenges: "Creating an intuitive VR interaction system while maintaining a realistic and easy-to-understand training environment. Required careful placement of 3D assets, interaction points, animations and UI elements to create a smooth training workflow.",
+    result: "An immersive and repeatable VR training experience that transforms conventional training procedures into an interactive 3D simulation, enabling users to learn and practice processes inside a controlled virtual environment.",
+    tags: ["Unity", "C#", "Meta Quest", "XR Interaction Toolkit"],
+    color: "#2563eb",
+    previewImage: "/projects/vrtraining.png",
+    previewVideo: "/projects/vrtraining.mp4",
+  },
+  {
+    id: "yeniai",
+    num: "03",
+    title: "YENI AI — VR AI INTERVIEW",
+    category: "VIRTUAL REALITY • AI INTERVIEW",
+    description: "Immersive VR AI-powered interview and skill-assessment experience with realistic virtual interviewers and performance analytics.",
+    longDescription: "VR AI Interview is an immersive AI-powered interview and skill-assessment experience designed to simulate a realistic interview environment. Users enter a virtual interview space, interact with AI-powered virtual interviewers, answer technical and communication-based questions, and receive structured performance feedback at the end of the session.",
+    problem: "Traditional interview preparation often lacks the realism and interaction of an actual interview — no realistic environment, interactive interviewer, consistent evaluation, communication-focused assessment, measurable data, or actionable feedback for improvement.",
+    solution: "Created an immersive VR interview environment where users participate in a simulated interview with virtual AI interviewers. The system guides the user through the complete journey — from entering the virtual environment and answering questions to receiving performance insights and a personalized action plan, evaluating both technical and communication skills.",
+    userFlow: ["ENTER VR EXPERIENCE", "MEET VIRTUAL INTERVIEWER", "START INTERVIEW", "ANSWER QUESTIONS", "TECHNICAL + COMMUNICATION ASSESSMENT", "PERFORMANCE EVALUATION", "VIEW INSIGHTS", "VIEW SUMMARY", "GET PERSONALIZED ACTION PLAN"],
+    architecture: ["Unity 3D + C# (VR Environment & Logic)", "Meta Quest (Target Hardware)", "OpenAI API (AI Interviewer Responses)", "3D Avatars (Virtual Interviewers)", "Interactive UI (Panels, Navigation, Dashboards)", "Assessment Visualization", "Analytics & Feedback Engine"],
+    techStack: ["Unity", "C#", "Meta Quest", "OpenAI API"],
+    contribution: "VR / Interactive Experience Developer — developed the immersive VR interview environment, integrated virtual interviewer avatars, created interactive interview UI and question flow, implemented navigation and interactions, integrated technical and communication assessment screens, and built the performance dashboard, insights, summary, and action plan experiences.",
+    challenges: "Creating a natural VR interview experience that feels immersive without overwhelming the user. Simplifying complex performance data (speaking pace, filler words, technical and communication scores) into a clear, structured feedback journey: Insights → Summary → Action Plan.",
+    result: "An immersive, interactive, and measurable VR interview experience combining virtual interviewers, AI interaction, technical and communication assessment, and performance analytics — bridging the gap between practice and real-world interview readiness.",
+    tags: ["Unity", "C#", "Meta Quest", "OpenAI API"],
+    color: "#1d4ed8",
+    previewImage: "/projects/yeniai.png",
+    previewVideo: "/projects/yeniai.mp4",
+  },
+  {
+    id: "nbgstarflex",
+    num: "04",
+    title: "NBG STARFLEX — INTERACTIVE 3D TOUCHSCREEN CONFIGURATOR",
+    category: "INTERACTIVE 3D • TOUCHSCREEN",
+    description: "Interactive 3D TouchScreen product configurator for NBG's STARFLEX industrial printing machine, with modular configuration and customer enquiry flow.",
+    longDescription: "An interactive 3D TouchScreen product configurator designed to simplify the demonstration and configuration of NBG's STARFLEX industrial printing machine. The experience lets users explore the machine in 3D, understand individual production modules, build different machine configurations, view technical specifications, and move toward an enquiry through an engaging interactive interface.",
+    problem: "Industrial printing machines consist of multiple complex modules and configurations that are difficult to explain through brochures, static images, technical drawings, or verbal presentations. Customers need to understand how components fit together and how configurations affect final dimensions and specifications.",
+    solution: "Built an interactive 3D TouchScreen configurator where users navigate the complete STARFLEX machine, explore modules like Unwinder, Gravure, Flexo Printing, Web Guide, Corona, Delam-Relam, Cold Foil, Die Cutting, Turn Bar and Rewinder, and understand how components combine into a full production line — combining 3D visualization, module selection, feature information, specifications, and a customer enquiry journey.",
+    userFlow: ["LAUNCH EXPERIENCE", "VIEW STARFLEX 3D MACHINE", "EXPLORE MACHINE MODULES", "SELECT MACHINE COMPONENTS", "CONFIGURE PRODUCTION LINE", "VIEW FEATURE INFORMATION", "VIEW MACHINE SPECIFICATIONS", "REVIEW FINAL CONFIGURATION", "PROCEED TO ENQUIRY", "REGISTER CUSTOMER DETAILS"],
+    architecture: ["Unity 3D + C# (3D Experience & Logic)", "3D Visualization (Real-Time Rendering)", "Touch Input (TouchScreen Navigation)", "Modular Configuration System", "3D Camera Interaction", "Interactive UI (Specs, Panels, Controls)", "Customer Journey (Enquiry / Registration)"],
+    techStack: ["Unity", "C#", "3D Visualization", "Touch Input"],
+    contribution: "Interactive 3D / TouchScreen Experience Developer — developed the interactive 3D product visualization, integrated and optimized STARFLEX 3D assets, built machine navigation and module-based configuration, developed TouchScreen UI and 3D camera controls, integrated component information and feature callouts, and built the configuration summary and enquiry/registration flow.",
+    challenges: "Creating an intuitive interactive experience for a highly complex industrial machine without overwhelming the user with modules and configuration possibilities. Maintaining accurate 3D positioning and smooth TouchScreen interaction while connecting technical product information with a customer-friendly sales journey.",
+    result: "An interactive 3D TouchScreen product configurator that transforms the complex NBG STARFLEX printing machine into an engaging digital sales experience, letting customers explore components, configure the production line, review specifications, and move toward an enquiry through a single interface.",
+    tags: ["Unity", "C#", "3D Visualization", "Touch Input"],
+    color: "#1e3a8a",
+    previewImage: "/projects/nbg-starflex.png",
+    previewVideo: "/projects/nbg-starflex.mp4",
+  },
+  {
+    id: "kiosk",
+    num: "05",
     title: "AI PHOTO-TO-VIDEO KIOSK",
     category: "INTERACTIVE EXPERIENCE • AI",
     description: "Interactive 1080×1920 portrait kiosk for Holobox, tablet and exhibition environments with AI video generation.",
@@ -29,28 +110,8 @@ const projects: Project[] = [
     previewImage: "/projects/kiosk.png",
   },
   {
-    id: "scanner",
-    num: "02",
-    title: "BUSINESS CARD SCANNER & ADMIN DASHBOARD",
-    category: "MOBILE • WEB • OCR",
-    description: "Unity/C# mobile app for business card scanning with OCR extraction, cloud sync, and management dashboard.",
-    longDescription: "An enterprise-grade system combining a Unity/C# mobile application for business card scanning with an intelligent OCR extraction engine, cloud synchronization, and a full-featured web-based admin dashboard with analytics and reporting.",
-    problem: "Manual business card data entry was time-consuming, error-prone, and created data silos across teams in cross-functional environments.",
-    solution: "Built a Unity-based mobile scanning app that sends card images through an OCR pipeline to automatically extract contact information, syncs it to the cloud via Node.js APIs, and presents it through a feature-rich admin dashboard.",
-    userFlow: ["BUSINESS CARD", "OCR SCAN", "DATA EXTRACTION", "CLOUD SYNC", "DASHBOARD", "ANALYTICS"],
-    architecture: ["Unity/C# (Mobile App)", "OCR Engine (Extraction)", "Node.js + JavaScript (Backend API)", "Google Apps Script (Automation)", "Cloud Database (Storage)", "Admin Dashboard (Analytics)", "Vercel (Deployment)"],
-    techStack: ["Unity", "C#", "OCR", "Node.js", "JavaScript", "Google Apps Script", "Vercel"],
-    contribution: "Designed and developed the Unity mobile application, integrated OCR processing, built the Node.js backend API, created the admin dashboard, and implemented Google Apps Script automation.",
-    challenges: "Achieving reliable OCR accuracy across varied card designs, fonts, and lighting conditions. Ensuring data consistency between the mobile app and cloud dashboard in real-time.",
-    result: "70% reduction in manual contact-entry time. Deployed across cross-functional teams with real-time cloud sync.",
-    tags: ["Unity", "C#", "OCR", "Node.js", "Google Apps Script", "Vercel"],
-    color: "#7c3aed",
-    previewImage: "/projects/scanner.png",
-    previewVideo: "/projects/scanner-demo.mp4",
-  },
-  {
     id: "handslash",
-    num: "03",
+    num: "06",
     title: "HAND SLASH QUIZ",
     category: "INTERACTIVE • COMPUTER VISION",
     description: "Beat Saber-inspired gesture-controlled quiz where users use real hands as virtual LED batons to slash correct answers.",
@@ -70,7 +131,7 @@ const projects: Project[] = [
   },
   {
     id: "handmaze",
-    num: "04",
+    num: "07",
     title: "HAND MAZE GAME",
     category: "COMPUTER VISION • INTERACTIVE",
     description: "Webcam-controlled maze game where users navigate a procedurally generated maze using real hand gestures.",
@@ -89,47 +150,47 @@ const projects: Project[] = [
     previewImage: "/projects/handmaze.png",
   },
   {
-    id: "rbac",
-    num: "05",
-    title: "ROLE-BASED ACCESS CONTROL SYSTEM",
-    category: "FULL-STACK WEB APPLICATION",
-    description: "Complete user management system with dynamic role assignment, permission control, and REST API backend.",
-    longDescription: "A full-stack enterprise web application implementing a comprehensive Role-Based Access Control system. Admins can manage users, assign roles with granular permissions, and control active/inactive status — all through a clean Material UI dashboard with a robust Node.js/Express/MongoDB backend.",
-    problem: "Applications serving multiple user types need a centralized, secure system for managing who can access what — without hardcoding permissions or relying on simple boolean flags.",
-    solution: "Built a complete RBAC system: a React + Redux Toolkit frontend for state management and a Node.js + Express + MongoDB backend for API and persistence. Users are assigned roles; roles carry dynamic permission sets; APIs enforce access control at each endpoint.",
-    userFlow: ["LOGIN", "ROLE CHECK", "DASHBOARD ACCESS", "USER MANAGEMENT", "ROLE ASSIGNMENT", "PERMISSION CONTROL", "API CALL", "DATABASE"],
-    architecture: ["React + Redux Toolkit (Frontend)", "Material UI (Component Library)", "Axios (API Client)", "Node.js + Express (Backend)", "MongoDB (Database)", "Postman (API Testing)"],
-    techStack: ["React", "Material UI", "Axios", "Redux Toolkit", "React Redux", "Node.js", "Express.js", "MongoDB"],
-    contribution: "Full-stack development — frontend state management with Redux, Material UI dashboard, RESTful API design with Express, MongoDB schema design, and backend error handling.",
-    challenges: "Designing a flexible permission model that avoids over-permissioning while remaining simple enough to manage through the UI. Ensuring Redux state and backend state remain consistent.",
-    result: "A fully functional RBAC system with dynamic role/permission management, responsive dashboard, and complete REST API backend.",
-    tags: ["React", "Redux", "Material UI", "Node.js", "Express", "MongoDB"],
+    id: "scanner",
+    num: "08",
+    title: "BUSINESS CARD SCANNER & ADMIN DASHBOARD",
+    category: "MOBILE • WEB • OCR",
+    description: "Unity/C# mobile app for business card scanning with OCR extraction, cloud sync, and management dashboard.",
+    longDescription: "An enterprise-grade system combining a Unity/C# mobile application for business card scanning with an intelligent OCR extraction engine, cloud synchronization, and a full-featured web-based admin dashboard with analytics and reporting.",
+    problem: "Manual business card data entry was time-consuming, error-prone, and created data silos across teams in cross-functional environments.",
+    solution: "Built a Unity-based mobile scanning app that sends card images through an OCR pipeline to automatically extract contact information, syncs it to the cloud via Node.js APIs, and presents it through a feature-rich admin dashboard.",
+    userFlow: ["BUSINESS CARD", "OCR SCAN", "DATA EXTRACTION", "CLOUD SYNC", "DASHBOARD", "ANALYTICS"],
+    architecture: ["Unity/C# (Mobile App)", "OCR Engine (Extraction)", "Node.js + JavaScript (Backend API)", "Google Apps Script (Automation)", "Cloud Database (Storage)", "Admin Dashboard (Analytics)", "Vercel (Deployment)"],
+    techStack: ["Unity", "C#", "OCR", "Node.js", "JavaScript", "Google Apps Script", "Vercel"],
+    contribution: "Designed and developed the Unity mobile application, integrated OCR processing, built the Node.js backend API, created the admin dashboard, and implemented Google Apps Script automation.",
+    challenges: "Achieving reliable OCR accuracy across varied card designs, fonts, and lighting conditions. Ensuring data consistency between the mobile app and cloud dashboard in real-time.",
+    result: "70% reduction in manual contact-entry time. Deployed across cross-functional teams with real-time cloud sync.",
+    tags: ["Unity", "C#", "OCR", "Node.js", "Google Apps Script", "Vercel"],
     color: "#7c3aed",
-    previewImage: "/projects/rbac.png",
+    previewImage: "/projects/scanner.png",
+    previewVideo: "/projects/scanner-demo.mp4",
   },
   {
-    id: "foodshop",
-    num: "06",
-    title: "FOOD SHOP WEB PAGE",
-    category: "FRONTEND / WEB",
-    description: "Responsive food shop frontend with product cards, modern UI layout, and mobile-friendly design.",
-    longDescription: "A clean, responsive frontend web page for a food shop — featuring product cards, a modern visual hierarchy, mobile-first layout, and smooth interactive UI elements built with vanilla HTML, CSS, and JavaScript.",
-    problem: "Small food businesses need an attractive, fast-loading web presence that works across all device sizes.",
-    solution: "Built a lightweight, responsive frontend using HTML, CSS, and vanilla JavaScript. Focused on visual hierarchy, product card design, and mobile optimization without any framework overhead.",
-    userFlow: ["LANDING PAGE", "PRODUCT BROWSE", "CARD INTERACTION", "MOBILE LAYOUT"],
-    architecture: ["HTML (Structure)", "CSS (Styling)", "JavaScript (Interactivity)", "Vercel (Deployment)"],
-    techStack: ["HTML", "CSS", "JavaScript", "Vercel"],
-    contribution: "Full frontend design and development.",
-    challenges: "Creating a visually appealing design with clean typography and product cards using no CSS framework.",
-    result: "A clean, responsive food shop web page deployed on Vercel with modern UI.",
-    liveDemo: "https://food-shop-web-page.vercel.app/",
-    tags: ["HTML", "CSS", "JavaScript", "Vercel"],
-    color: "#0891b2",
-    previewImage: "/projects/foodshop.png",
+    id: "shopledger",
+    num: "09",
+    title: "SHOPLEDGER – MULTI-SHOP BUSINESS MANAGEMENT",
+    category: "FULL-STACK WEB APPLICATION",
+    description: "All-in-one business suite for managing multiple shops, employees, salaries, expenses, stock, and cash flow from one dashboard.",
+    longDescription: "ShopLedger is an all-in-one business management platform for managing multiple shops, employees, salaries, expenses, stock, and daily cash flow from a single dashboard. It supports attendance-based salary calculation, employee advances, final settlements, shop-wise cash/UPI tracking, stock management, and role-based access for owners and managers.",
+    problem: "Small business owners running multiple shops needed a single platform to track employee attendance, salaries, daily cash and UPI collections, expenses, and stock — without juggling spreadsheets across locations.",
+    solution: "Built a multi-shop business suite with a Next.js/TypeScript frontend and a Node.js/Express/TypeScript backend on MongoDB. Each shop has isolated employees, expenses, stock, and transactions, with attendance-based salary logic (2 paid leaves/month, deductions for extra leaves), JWT auth, and owner/manager role-based access scoped to assigned shops.",
+    userFlow: ["LOGIN", "SELECT SHOP", "DASHBOARD OVERVIEW", "MARK ATTENDANCE", "RECORD EXPENSES / CASH FLOW", "MANAGE STOCK", "SALARY & SETTLEMENTS", "REPORTS"],
+    architecture: ["Next.js + TypeScript (Frontend)", "Tailwind CSS + shadcn/ui (UI)", "Node.js + Express + TypeScript (Backend)", "MongoDB + Mongoose (Database)", "JWT + bcrypt (Auth)", "Cloudinary (Media)", "Vercel (Frontend Hosting)", "Render (Backend Hosting)"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "bcrypt", "Cloudinary"],
+    contribution: "Full-stack development — multi-shop dashboard UI, attendance and salary calculation logic, cash flow and expense tracking, stock management, role-based access control, and REST API backend.",
+    challenges: "Designing attendance-based salary calculations with paid-leave rules and deductions. Keeping shop-scoped data (employees, stock, cash flow) fully isolated per shop while supporting a business-wide owner view. Securing sensitive data (Aadhaar encryption/masking) and audit history for financial records.",
+    result: "A deployed multi-shop business suite with live dashboards, attendance-based payroll, cash flow tracking, stock management, and role-based access for owners and managers.",
+    tags: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "JWT", "Vercel", "Render"],
+    color: "#059669",
+    previewImage: "/projects/shopledger.png",
   },
   {
     id: "teamportal",
-    num: "07",
+    num: "10",
     title: "TEAM MANAGEMENT PORTAL",
     category: "FULL-STACK WEB APPLICATION",
     description: "Team & project management dashboard for tracking employees, projects, tasks, and progress in one place.",
@@ -148,112 +209,52 @@ const projects: Project[] = [
     previewImage: "/projects/teamportal.png",
   },
   {
-    id: "shopledger",
-    num: "08",
-    title: "SHOPLEDGER – MULTI-SHOP BUSINESS MANAGEMENT",
-    category: "FULL-STACK WEB APPLICATION",
-    description: "All-in-one business suite for managing multiple shops, employees, salaries, expenses, stock, and cash flow from one dashboard.",
-    longDescription: "ShopLedger is an all-in-one business management platform for managing multiple shops, employees, salaries, expenses, stock, and daily cash flow from a single dashboard. It supports attendance-based salary calculation, employee advances, final settlements, shop-wise cash/UPI tracking, stock management, and role-based access for owners and managers.",
-    problem: "Small business owners running multiple shops needed a single platform to track employee attendance, salaries, daily cash and UPI collections, expenses, and stock — without juggling spreadsheets across locations.",
-    solution: "Built a multi-shop business suite with a Next.js/TypeScript frontend and a Node.js/Express/TypeScript backend on MongoDB. Each shop has isolated employees, expenses, stock, and transactions, with attendance-based salary logic (2 paid leaves/month, deductions for extra leaves), JWT auth, and owner/manager role-based access scoped to assigned shops.",
-    userFlow: ["LOGIN", "SELECT SHOP", "DASHBOARD OVERVIEW", "MARK ATTENDANCE", "RECORD EXPENSES / CASH FLOW", "MANAGE STOCK", "SALARY & SETTLEMENTS", "REPORTS"],
-    architecture: ["Next.js + TypeScript (Frontend)", "Tailwind CSS + shadcn/ui (UI)", "Node.js + Express + TypeScript (Backend)", "MongoDB + Mongoose (Database)", "JWT + bcrypt (Auth)", "Cloudinary (Media)", "Vercel (Frontend Hosting)", "Render (Backend Hosting)"],
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "bcrypt", "Cloudinary"],
-    contribution: "Full-stack development — multi-shop dashboard UI, attendance and salary calculation logic, cash flow and expense tracking, stock management, role-based access control, and REST API backend.",
-    challenges: "Designing attendance-based salary calculations with paid-leave rules and deductions. Keeping shop-scoped data (employees, stock, cash flow) fully isolated per shop while supporting a business-wide owner view. Securing sensitive data (Aadhaar encryption/masking) and audit history for financial records.",
-    result: "A deployed multi-shop business suite with live dashboards, attendance-based payroll, cash flow tracking, stock management, and role-based access for owners and managers.",
-    tags: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "JWT", "Vercel", "Render"],
-    color: "#059669",
-    previewImage: "/projects/shopledger.png",
-  },
-  {
-    id: "tafear",
-    num: "09",
-    title: "TAFE AR — INTERACTIVE TRACTOR PRODUCT EXPERIENCE",
-    category: "AUGMENTED REALITY • PRODUCT VIZ",
-    description: "Interactive AR product experience for the Massey Ferguson 8055 tractor, visualizing hidden components and features through digital overlays.",
-    longDescription: "TAFE AR is an interactive Augmented Reality product visualization experience built for the Massey Ferguson 8055 tractor. The experience combines real-world machinery with 3D AR content to visualize hidden mechanical components, product features, operator comfort, and agricultural attachments through interactive digital overlays.",
-    problem: "Traditional tractor demonstrations make it difficult to explain internal mechanical components, hidden systems, attachment mechanisms, and detailed product features without physically opening or demonstrating the machinery.",
-    solution: "Built an interactive AR product demonstration that layers digital 3D content directly onto the physical tractor. Users can explore internal components, bonnet and engine visualization, LED lighting, operator-area features, and agricultural implements through interactive AR animations, feature callouts, and holographic visual effects.",
-    userFlow: ["LAUNCH EXPERIENCE", "VIEW PHYSICAL TRACTOR", "AR CONTENT APPEARS", "EXPLORE TRACTOR FEATURES", "REVEAL INTERNAL COMPONENTS", "EXPLORE OPERATOR AREA", "VISUALIZE AGRICULTURAL IMPLEMENT", "VIEW FEATURE CALLOUTS", "REPLAY / EXPLORE AGAIN"],
-    architecture: ["Unity 3D + C# (AR Experience & Logic)", "AR Tracking & Alignment", "3D Asset Integration (Tractor & Implements)", "Interactive Visualization (Component Reveals)", "3D Animation (Mechanical Movements)", "AR UI (Panels, Callouts, Navigation)", "VFX (Holographic Overlays, Glow, Scanning)", "Real-Time Rendering"],
-    techStack: ["Unity 3D", "C#", "Augmented Reality", "AR Tracking", "3D Animation", "VFX", "Interactive UI"],
-    contribution: "AR / Interactive Experience Developer — developed the AR product experience, integrated 3D assets, implemented interactive feature visualization, created AR UI and navigation, worked on component animations and holographic VFX, and handled positioning and alignment of virtual elements with the physical tractor.",
-    challenges: "Creating an engaging AR experience while keeping virtual components accurately aligned with the physical tractor. Presenting complex mechanical systems in a simple, understandable way through 3D visualization, animation, interactive callouts and AR effects.",
-    result: "An immersive AR product demonstration that transforms the physical Massey Ferguson 8055 tractor into an interactive digital experience, enabling customers to explore hidden components, product features and agricultural attachments in an engaging way.",
-    tags: ["Unity 3D", "C#", "AR", "3D Animation", "VFX", "Interactive UI"],
-    color: "#dc2626",
-    previewImage: "/projects/tafear.png",
-    previewVideo: "/projects/TafeAR.mp4",
-  },
-  {
-    id: "vrtraining",
-    num: "10",
-    title: "VR TRAINING — IMMERSIVE TRAINING EXPERIENCE",
-    category: "VIRTUAL REALITY • TRAINING",
-    description: "Immersive VR training simulation letting users practice real-world industrial procedures in a controlled virtual environment.",
-    longDescription: "An immersive Virtual Reality training experience designed to simulate a real-world training environment. The project uses an interactive 3D environment to allow users to understand and practice training procedures in a controlled virtual space.",
-    problem: "Traditional training can require physical equipment, dedicated training spaces, repeated demonstrations, and controlled environments. This can make practical training expensive, time-consuming, and difficult to repeat.",
-    solution: "Developed a VR-based training environment where users can enter a simulated 3D environment and interact with training elements virtually. The experience focuses on guided interaction, realistic visualization, and practical learning through immersive simulation.",
-    userFlow: ["LAUNCH VR EXPERIENCE", "ENTER VIRTUAL ENVIRONMENT", "UNDERSTAND TRAINING AREA", "FOLLOW TRAINING INSTRUCTIONS", "INTERACT WITH VIRTUAL OBJECTS", "PERFORM TRAINING PROCEDURE", "COMPLETE TRAINING", "RESTART / REPEAT"],
-    architecture: ["Unity 3D + C# (VR Environment & Logic)", "3D Environment & Asset Integration", "VR Interaction (Objects & Training Elements)", "3D Animation (Process Demonstration)", "VR UI (Instructions & Navigation)", "Real-Time Rendering"],
-    techStack: ["Unity 3D", "C#", "Virtual Reality", "3D Environment", "VR UI", "3D Animation"],
-    contribution: "VR / Interactive Experience Developer — developed the immersive VR training environment, integrated 3D assets, implemented interaction logic, created the training flow and UI, worked on animations, and optimized the experience for interactive VR usage.",
-    challenges: "Creating an intuitive VR interaction system while maintaining a realistic and easy-to-understand training environment. Required careful placement of 3D assets, interaction points, animations and UI elements to create a smooth training workflow.",
-    result: "An immersive and repeatable VR training experience that transforms conventional training procedures into an interactive 3D simulation, enabling users to learn and practice processes inside a controlled virtual environment.",
-    tags: ["Unity 3D", "C#", "VR", "3D Environment", "Interactive Training"],
-    color: "#2563eb",
-    previewImage: "/projects/vrtraining.png",
-    previewVideo: "/projects/vrtraining.mp4",
-  },
-  {
-    id: "yeniai",
+    id: "rbac",
     num: "11",
-    title: "YENI AI — VR AI INTERVIEW",
-    category: "VIRTUAL REALITY • AI INTERVIEW",
-    description: "Immersive VR AI-powered interview and skill-assessment experience with realistic virtual interviewers and performance analytics.",
-    longDescription: "VR AI Interview is an immersive AI-powered interview and skill-assessment experience designed to simulate a realistic interview environment. Users enter a virtual interview space, interact with AI-powered virtual interviewers, answer technical and communication-based questions, and receive structured performance feedback at the end of the session.",
-    problem: "Traditional interview preparation often lacks the realism and interaction of an actual interview — no realistic environment, interactive interviewer, consistent evaluation, communication-focused assessment, measurable data, or actionable feedback for improvement.",
-    solution: "Created an immersive VR interview environment where users participate in a simulated interview with virtual AI interviewers. The system guides the user through the complete journey — from entering the virtual environment and answering questions to receiving performance insights and a personalized action plan, evaluating both technical and communication skills.",
-    userFlow: ["ENTER VR EXPERIENCE", "MEET VIRTUAL INTERVIEWER", "START INTERVIEW", "ANSWER QUESTIONS", "TECHNICAL + COMMUNICATION ASSESSMENT", "PERFORMANCE EVALUATION", "VIEW INSIGHTS", "VIEW SUMMARY", "GET PERSONALIZED ACTION PLAN"],
-    architecture: ["VR Environment (3D Interview Space)", "3D Avatars (Virtual Interviewers)", "Interactive UI (Panels, Navigation, Dashboards)", "Real-Time Interaction", "Assessment Visualization", "Analytics & Feedback Engine"],
-    techStack: ["Virtual Reality", "AI Interview", "3D Avatars", "Interactive UI", "Skill Assessment", "Performance Analytics"],
-    contribution: "VR / Interactive Experience Developer — developed the immersive VR interview environment, integrated virtual interviewer avatars, created interactive interview UI and question flow, implemented navigation and interactions, integrated technical and communication assessment screens, and built the performance dashboard, insights, summary, and action plan experiences.",
-    challenges: "Creating a natural VR interview experience that feels immersive without overwhelming the user. Simplifying complex performance data (speaking pace, filler words, technical and communication scores) into a clear, structured feedback journey: Insights → Summary → Action Plan.",
-    result: "An immersive, interactive, and measurable VR interview experience combining virtual interviewers, AI interaction, technical and communication assessment, and performance analytics — bridging the gap between practice and real-world interview readiness.",
-    tags: ["Virtual Reality", "AI Interview", "3D Avatars", "Performance Analytics", "Interactive UI"],
-    color: "#1d4ed8",
-    previewImage: "/projects/yeniai.png",
-    previewVideo: "/projects/yeniai.mp4",
+    title: "ROLE-BASED ACCESS CONTROL SYSTEM",
+    category: "FULL-STACK WEB APPLICATION",
+    description: "Complete user management system with dynamic role assignment, permission control, and REST API backend.",
+    longDescription: "A full-stack enterprise web application implementing a comprehensive Role-Based Access Control system. Admins can manage users, assign roles with granular permissions, and control active/inactive status — all through a clean Material UI dashboard with a robust Node.js/Express/MongoDB backend.",
+    problem: "Applications serving multiple user types need a centralized, secure system for managing who can access what — without hardcoding permissions or relying on simple boolean flags.",
+    solution: "Built a complete RBAC system: a React + Redux Toolkit frontend for state management and a Node.js + Express + MongoDB backend for API and persistence. Users are assigned roles; roles carry dynamic permission sets; APIs enforce access control at each endpoint.",
+    userFlow: ["LOGIN", "ROLE CHECK", "DASHBOARD ACCESS", "USER MANAGEMENT", "ROLE ASSIGNMENT", "PERMISSION CONTROL", "API CALL", "DATABASE"],
+    architecture: ["React + Redux Toolkit (Frontend)", "Material UI (Component Library)", "Axios (API Client)", "Node.js + Express (Backend)", "MongoDB (Database)", "Postman (API Testing)"],
+    techStack: ["React", "Material UI", "Axios", "Redux Toolkit", "React Redux", "Node.js", "Express.js", "MongoDB"],
+    contribution: "Full-stack development — frontend state management with Redux, Material UI dashboard, RESTful API design with Express, MongoDB schema design, and backend error handling.",
+    challenges: "Designing a flexible permission model that avoids over-permissioning while remaining simple enough to manage through the UI. Ensuring Redux state and backend state remain consistent.",
+    result: "A fully functional RBAC system with dynamic role/permission management, responsive dashboard, and complete REST API backend.",
+    tags: ["React", "Redux", "Material UI", "Node.js", "Express", "MongoDB"],
+    color: "#7c3aed",
+    previewImage: "/projects/rbac.png",
   },
   {
-    id: "nbgstarflex",
+    id: "foodshop",
     num: "12",
-    title: "NBG STARFLEX — INTERACTIVE 3D TOUCHSCREEN CONFIGURATOR",
-    category: "INTERACTIVE 3D • TOUCHSCREEN",
-    description: "Interactive 3D TouchScreen product configurator for NBG's STARFLEX industrial printing machine, with modular configuration and customer enquiry flow.",
-    longDescription: "An interactive 3D TouchScreen product configurator designed to simplify the demonstration and configuration of NBG's STARFLEX industrial printing machine. The experience lets users explore the machine in 3D, understand individual production modules, build different machine configurations, view technical specifications, and move toward an enquiry through an engaging interactive interface.",
-    problem: "Industrial printing machines consist of multiple complex modules and configurations that are difficult to explain through brochures, static images, technical drawings, or verbal presentations. Customers need to understand how components fit together and how configurations affect final dimensions and specifications.",
-    solution: "Built an interactive 3D TouchScreen configurator where users navigate the complete STARFLEX machine, explore modules like Unwinder, Gravure, Flexo Printing, Web Guide, Corona, Delam-Relam, Cold Foil, Die Cutting, Turn Bar and Rewinder, and understand how components combine into a full production line — combining 3D visualization, module selection, feature information, specifications, and a customer enquiry journey.",
-    userFlow: ["LAUNCH EXPERIENCE", "VIEW STARFLEX 3D MACHINE", "EXPLORE MACHINE MODULES", "SELECT MACHINE COMPONENTS", "CONFIGURE PRODUCTION LINE", "VIEW FEATURE INFORMATION", "VIEW MACHINE SPECIFICATIONS", "REVIEW FINAL CONFIGURATION", "PROCEED TO ENQUIRY", "REGISTER CUSTOMER DETAILS"],
-    architecture: ["3D Product Visualization (Real-Time Rendering)", "Interactive TouchScreen Navigation", "Modular Configuration System", "3D Camera Interaction", "Interactive UI (Specs, Panels, Controls)", "Customer Journey (Enquiry / Registration)"],
-    techStack: ["Interactive 3D", "TouchScreen", "Product Configurator", "3D Visualization", "Interactive UI"],
-    contribution: "Interactive 3D / TouchScreen Experience Developer — developed the interactive 3D product visualization, integrated and optimized STARFLEX 3D assets, built machine navigation and module-based configuration, developed TouchScreen UI and 3D camera controls, integrated component information and feature callouts, and built the configuration summary and enquiry/registration flow.",
-    challenges: "Creating an intuitive interactive experience for a highly complex industrial machine without overwhelming the user with modules and configuration possibilities. Maintaining accurate 3D positioning and smooth TouchScreen interaction while connecting technical product information with a customer-friendly sales journey.",
-    result: "An interactive 3D TouchScreen product configurator that transforms the complex NBG STARFLEX printing machine into an engaging digital sales experience, letting customers explore components, configure the production line, review specifications, and move toward an enquiry through a single interface.",
-    tags: ["Interactive 3D", "TouchScreen", "Product Configurator", "3D Visualization"],
-    color: "#1e3a8a",
-    previewImage: "/projects/nbg-starflex.png",
-    previewVideo: "/projects/nbg-starflex.mp4",
+    title: "FOOD SHOP WEB PAGE",
+    category: "FRONTEND / WEB",
+    description: "Responsive food shop frontend with product cards, modern UI layout, and mobile-friendly design.",
+    longDescription: "A clean, responsive frontend web page for a food shop — featuring product cards, a modern visual hierarchy, mobile-first layout, and smooth interactive UI elements built with vanilla HTML, CSS, and JavaScript.",
+    problem: "Small food businesses need an attractive, fast-loading web presence that works across all device sizes.",
+    solution: "Built a lightweight, responsive frontend using HTML, CSS, and vanilla JavaScript. Focused on visual hierarchy, product card design, and mobile optimization without any framework overhead.",
+    userFlow: ["LANDING PAGE", "PRODUCT BROWSE", "CARD INTERACTION", "MOBILE LAYOUT"],
+    architecture: ["HTML (Structure)", "CSS (Styling)", "JavaScript (Interactivity)", "Vercel (Deployment)"],
+    techStack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    contribution: "Full frontend design and development.",
+    challenges: "Creating a visually appealing design with clean typography and product cards using no CSS framework.",
+    result: "A clean, responsive food shop web page deployed on Vercel with modern UI.",
+    liveDemo: "https://food-shop-web-page.vercel.app/",
+    tags: ["HTML", "CSS", "JavaScript", "Vercel"],
+    color: "#0891b2",
+    previewImage: "/projects/foodshop.png",
   },
 ];
 
 const filters = ["ALL", "AR / WEBAR", "VR", "INTERACTIVE", "WEB", "AI / DATA"];
 
 const filterMap: Record<string, string[]> = {
-  ALL: ["kiosk", "scanner", "handslash", "handmaze", "rbac", "foodshop", "teamportal", "shopledger", "tafear", "vrtraining", "yeniai", "nbgstarflex"],
+  ALL: ["tafear", "vrtraining", "yeniai", "nbgstarflex", "kiosk", "handslash", "handmaze", "scanner", "shopledger", "teamportal", "rbac", "foodshop"],
   "AR / WEBAR": ["tafear"],
-  VR: ["vrtraining", "yeniai"],
+  VR: ["vrtraining", "yeniai", "nbgstarflex"],
   INTERACTIVE: ["kiosk", "handslash", "handmaze", "tafear", "vrtraining", "yeniai", "nbgstarflex"],
   WEB: ["rbac", "foodshop", "kiosk", "teamportal", "shopledger"],
   "AI / DATA": ["kiosk", "scanner", "handslash", "handmaze", "yeniai"],
@@ -265,6 +266,15 @@ export default function SelectedWork() {
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const filter = (e as CustomEvent<string>).detail;
+      if (filters.includes(filter)) setActiveFilter(filter);
+    };
+    window.addEventListener(EXPLORE_FILTER_EVENT, handler);
+    return () => window.removeEventListener(EXPLORE_FILTER_EVENT, handler);
+  }, []);
 
   const visibleIds = filterMap[activeFilter] ?? projects.map((p) => p.id);
   const visible = projects.filter((p) => visibleIds.includes(p.id));
@@ -328,7 +338,7 @@ export default function SelectedWork() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
-                className={`group glass-card rounded-2xl overflow-hidden cursor-pointer ${isFeatured ? "md:col-span-2 lg:col-span-1" : ""}`}
+                className={`group glass-card rounded-2xl overflow-hidden cursor-pointer flex flex-col h-full ${isFeatured ? "md:col-span-2 lg:col-span-1" : ""}`}
                 style={{
                   border: "1px solid rgba(15,23,42,0.08)",
                   transition: "border-color 0.3s, transform 0.3s, box-shadow 0.3s",
@@ -351,7 +361,7 @@ export default function SelectedWork() {
               >
                 {/* Visual preview */}
                 <div
-                  className="relative h-40 overflow-hidden"
+                  className="relative aspect-video overflow-hidden shrink-0"
                   style={{
                     background: project.previewImage
                       ? "#0e1116"
@@ -420,7 +430,7 @@ export default function SelectedWork() {
                 </div>
 
                 {/* Content */}
-                <div className="p-5 space-y-3">
+                <div className="p-5 space-y-3 flex-1 flex flex-col">
                   <div className="flex items-start justify-between">
                     <div>
                       <p className="text-[0.55rem] tracking-[0.2em] mb-1" style={{ color: project.color }}>
@@ -432,7 +442,7 @@ export default function SelectedWork() {
                     </div>
                   </div>
 
-                  <p className="text-xs leading-relaxed line-clamp-2" style={{ color: "#475569" }}>
+                  <p className="text-xs leading-relaxed line-clamp-2 flex-1" style={{ color: "#475569" }}>
                     {project.description}
                   </p>
 
@@ -444,7 +454,7 @@ export default function SelectedWork() {
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between pt-1">
+                  <div className="flex items-center justify-between pt-1 mt-auto">
                     <button
                       className="flex items-center gap-1 text-[0.6rem] font-medium tracking-wider transition-colors"
                       style={{ color: project.color }}

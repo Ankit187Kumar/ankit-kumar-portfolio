@@ -16,7 +16,7 @@ export default function Footer() {
             className="text-xl font-extrabold tracking-[0.15em] uppercase"
             style={{ color: "#ffffff", textShadow: "0 0 24px rgba(77,125,255,0.35)" }}
           >
-            Ankit Kumar
+            Ankit Chaudhary
           </p>
           <p className="text-xs tracking-[0.2em] mt-1.5 uppercase font-medium" style={{ color: "#8b9ab8" }}>
             AR/VR Engineer &bull; Full-Stack Developer
@@ -57,7 +57,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <p className="text-[0.65rem] tracking-widest uppercase" style={{ color: "#4a5568" }}>
-          &copy; {year} ANKIT KUMAR
+          &copy; {year} ANKIT CHAUDHARY
         </p>
       </div>
     </footer>

@@ -18,13 +18,13 @@ const education = [
   },
   {
     degree: "Bachelor of Technology",
-    field: "Artificial Intelligence",
+    field: "Computer Science and Engineering – Specialization in Artificial Intelligence (AI)",
     institution: "Noida Institute of Engineering & Technology",
     period: "Jul 2021 – Jun 2025",
     grade: "8.2 CGPA",
     color: "#7c3aed",
     highlights: [
-      "Completed a Bachelor of Technology in Computer Science and Engineering, building strong foundations in software development, programming, databases, web technologies, and emerging technologies",
+      "Completed a Bachelor of Technology in Computer Science and Engineering with a specialization in Artificial Intelligence (AI), building strong foundations in software development, programming, databases, web technologies, and emerging technologies",
       "Activities: Technical Events, Coding Competitions, Hackathons, Workshops, Sports & College Events",
     ],
   },

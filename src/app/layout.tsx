@@ -25,11 +25,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ankit Kumar | AR/VR Engineer & Full-Stack Developer",
+  metadataBase: new URL("https://ankit-portfolio-nu-five.vercel.app"),
+  title: "Ankit Chaudhary | AR/VR Engineer & Full-Stack Developer",
   description:
-    "Portfolio of Ankit Kumar — AR/VR Engineer and Software Developer building immersive AR/VR experiences, interactive applications, full-stack web systems and data solutions.",
+    "Portfolio of Ankit Chaudhary — AR/VR Engineer and Software Developer building immersive AR/VR experiences, interactive applications, full-stack web systems and data solutions.",
   keywords: [
-    "Ankit Kumar",
+    "Ankit Chaudhary",
     "AR/VR Engineer",
     "Full-Stack Developer",
     "Interactive Experience",
@@ -40,19 +41,19 @@ export const metadata: Metadata = {
     "Node.js",
     "Greater Noida",
   ],
-  authors: [{ name: "Ankit Kumar", url: "https://github.com/Ankit187Kumar" }],
+  authors: [{ name: "Ankit Chaudhary", url: "https://github.com/Ankit187Kumar" }],
   openGraph: {
-    title: "Ankit Kumar | AR/VR Engineer & Full-Stack Developer",
+    title: "Ankit Chaudhary | AR/VR Engineer & Full-Stack Developer",
     description:
       "Building immersive AR/VR experiences, interactive applications, full-stack web systems and data solutions.",
-    url: "https://ankitkumar.dev",
-    siteName: "Ankit Kumar Portfolio",
+    url: "https://ankit-portfolio-nu-five.vercel.app",
+    siteName: "Ankit Chaudhary Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ankit Kumar | AR/VR Engineer & Full-Stack Developer",
+    title: "Ankit Chaudhary | AR/VR Engineer & Full-Stack Developer",
     description:
       "Building immersive AR/VR experiences, interactive applications, full-stack web systems and data solutions.",
   },

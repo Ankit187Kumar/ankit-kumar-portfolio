@@ -1,6 +1,7 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronDown, Download } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/Icons";
 
 const containerVariants = {
@@ -14,25 +15,51 @@ const itemVariants = {
 };
 
 export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handleChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const showVideo = !reducedMotion && !videoFailed;
+
   return (
     <section id="hero" className="relative min-h-screen flex items-end overflow-hidden">
-      {/* Full-bleed video background */}
+      {/* Full-bleed video background, falls back to photo */}
       <div className="absolute inset-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/ankit-vr2.jpg"
-          className="h-full w-full object-cover"
-          style={{ objectPosition: "60% 38%" }}
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
+        {showVideo ? (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/ankit-vr2.jpg"
+            className="h-full w-full object-cover"
+            style={{ objectPosition: "60% 30%" }}
+            onError={() => setVideoFailed(true)}
+          >
+            <source src="/videos/reel.mp4" type="video/mp4" />
+          </video>
+        ) : (
+          <img
+            src="/ankit-vr2.jpg"
+            alt="Ankit Chaudhary"
+            className="h-full w-full object-cover"
+            style={{ objectPosition: "60% 30%" }}
+          />
+        )}
         <div
           className="absolute inset-0"
           style={{
@@ -67,7 +94,7 @@ export default function Hero() {
             Hi, I&apos;m
           </p>
           <h1 className="heading-xl text-white">
-            Ankit Kumar<span className="text-white/50">.</span>
+            Ankit Chaudhary<span className="text-white/50">.</span>
           </h1>
           <p className="mt-2 text-xl md:text-2xl font-light text-white/85" style={{ fontFamily: "var(--font-instrument-serif), serif" }}>
             AR/VR Engineer <span className="text-white/40">&amp;</span> Full-Stack Developer.
@@ -101,6 +128,15 @@ export default function Hero() {
             Get in touch
             <ArrowUpRight size={14} />
           </button>
+
+          <a
+            href="/resume/Ankit_Chaudhary_Resume.pdf"
+            download
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-medium tracking-wide text-white transition-colors hover:border-white/45 hover:bg-white/10 active:scale-95"
+          >
+            Download Resume
+            <Download size={14} />
+          </a>
 
           <div className="mx-1 hidden h-6 w-px bg-white/20 sm:block" />
 

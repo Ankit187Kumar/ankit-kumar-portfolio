@@ -43,6 +43,15 @@ export default function ProjectModal({
     return () => { document.body.style.overflow = ""; };
   }, [project]);
 
+  useEffect(() => {
+    if (!project) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [project, onClose]);
+
   return (
     <AnimatePresence>
       {project && (
@@ -63,7 +72,7 @@ export default function ProjectModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.97 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] as any }}
-            className="fixed inset-4 md:inset-8 z-[501] overflow-y-auto rounded-2xl"
+            className="fixed inset-0 md:inset-8 z-[501] overflow-y-auto rounded-none md:rounded-2xl"
             style={{
               background: "#ffffff",
               border: `1px solid ${project.color}30`,
@@ -165,7 +174,7 @@ export default function ProjectModal({
 
               {/* Architecture */}
               <div className="space-y-4">
-                <SectionLabel color={project.color}>07 — TECHNICAL ARCHITECTURE</SectionLabel>
+                <SectionLabel color={project.color}>05 — TECHNICAL ARCHITECTURE</SectionLabel>
                 <div className="flex flex-col gap-2 w-fit">
                   {project.architecture.map((step, i) => (
                     <div key={step} className="flex flex-col items-start">
@@ -199,11 +208,11 @@ export default function ProjectModal({
                   <p style={{ color: "#475569" }} className="text-sm leading-relaxed">{project.contribution}</p>
                 </div>
                 <div className="space-y-3">
-                  <SectionLabel color={project.color}>08 — CHALLENGES</SectionLabel>
+                  <SectionLabel color={project.color}>07 — CHALLENGES</SectionLabel>
                   <p style={{ color: "#475569" }} className="text-sm leading-relaxed">{project.challenges}</p>
                 </div>
                 <div className="space-y-3">
-                  <SectionLabel color={project.color}>09 — RESULT</SectionLabel>
+                  <SectionLabel color={project.color}>08 — RESULT</SectionLabel>
                   <p style={{ color: project.color }} className="text-sm leading-relaxed font-medium">{project.result}</p>
                 </div>
               </div>

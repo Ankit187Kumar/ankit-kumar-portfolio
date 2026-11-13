@@ -36,7 +36,7 @@ const experiences = [
   {
     role: "DATA ENGINEERING INTERN",
     company: "Celebal Technologies",
-    period: "September 2023 – October 2024",
+    period: "Jun 2024 – Aug 2024",
     color: "#0891b2",
     highlights: [
       "Built continuous data ingestion and ETL pipelines using Azure Data Factory and Databricks",
@@ -62,9 +62,9 @@ const experiences = [
     ],
   },
   {
-    role: "PYTHON DEVELOPER INTERN",
-    company: "Bharat Internship",
-    period: "2022 · 3 Months",
+    role: "WEB DEVELOPMENT INTERN",
+    company: "Bharat Intern",
+    period: "Jul 2023 – Aug 2023",
     color: "#db2777",
     highlights: [
       "Developed web-based applications using Python, HTML, CSS, and JavaScript",

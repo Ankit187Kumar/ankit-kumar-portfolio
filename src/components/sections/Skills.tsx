@@ -11,12 +11,12 @@ const skillCategories = [
   {
     label: "WEB / BACKEND",
     color: "#0891b2",
-    skills: ["Node.js", "REST APIs", "React", "Express.js", "Web Apps"],
+    skills: ["Node.js", "REST APIs", "React", "Next.js", "TypeScript", "Express.js", "Redux", "Material UI"],
   },
   {
     label: "AR / VR",
     color: "#7c3aed",
-    skills: ["Unity", "8th Wall", "A-Frame", "WebAR", "MediaPipe"],
+    skills: ["Unity", "8th Wall", "A-Frame", "WebAR", "MediaPipe", "OpenCV", "Three.js", "Blender"],
   },
   {
     label: "DATABASE",

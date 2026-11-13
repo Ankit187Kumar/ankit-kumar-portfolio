@@ -9,44 +9,48 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as any } },
 };
 
-const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const validate = () => {
+    if (!formState.name.trim()) return "Please enter your name.";
+    if (!EMAIL_REGEX.test(formState.email)) return "Please enter a valid email address.";
+    if (formState.message.trim().length < 10) return "Message must be at least 10 characters.";
+    return null;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!WEB3FORMS_ACCESS_KEY) {
-      // Fallback while no email service is configured yet
-      const subject = encodeURIComponent(`Portfolio Contact from ${formState.name}`);
-      const body = encodeURIComponent(
-        `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
-      );
-      window.location.href = `mailto:ankitchaudhary7114@gmail.com?subject=${subject}&body=${body}`;
-      setStatus("sent");
+    const validationError = validate();
+    if (validationError) {
+      setErrorMessage(validationError);
+      setStatus("error");
       return;
     }
 
     setStatus("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Portfolio contact from ${formState.name}`,
-          from_name: formState.name,
-          email: formState.email,
-          message: formState.message,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
       });
       const result = await res.json();
-      setStatus(result.success ? "sent" : "error");
+      if (res.ok && result.success) {
+        setStatus("sent");
+      } else {
+        setErrorMessage(result.error || "Something went wrong sending your message.");
+        setStatus("error");
+      }
     } catch {
+      setErrorMessage("Something went wrong sending your message.");
       setStatus("error");
     }
   };
@@ -266,7 +270,7 @@ export default function Contact() {
 
                   {status === "error" && (
                     <p className="text-[0.7rem]" style={{ color: "#dc2626" }}>
-                      Something went wrong sending your message — please try again, or email me directly.
+                      {errorMessage || "Something went wrong sending your message — please try again, or email me directly."}
                     </p>
                   )}
 
