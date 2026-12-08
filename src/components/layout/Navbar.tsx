@@ -47,7 +47,7 @@ export default function Navbar() {
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] as any }}
-        className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-3xl"
+        className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-3xl xl:w-auto xl:max-w-none"
       >
         <div
           className={`glass-dark flex items-center justify-between gap-1 rounded-full p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.35)] transition-all duration-300 ${
@@ -61,7 +61,7 @@ export default function Navbar() {
             Ankit Chaudhary
           </button>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
               return (
@@ -89,7 +89,7 @@ export default function Navbar() {
               href="https://github.com/Ankit187Kumar"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              className="hidden xl:flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="GitHub"
             >
               <Github size={14} />
@@ -98,7 +98,7 @@ export default function Navbar() {
               href="https://www.linkedin.com/in/ankit-chaudhary-351a73264/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              className="hidden xl:flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="LinkedIn"
             >
               <Linkedin size={14} />
@@ -121,7 +121,7 @@ export default function Navbar() {
               </span>
             </button>
             <button
-              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-full text-white/80"
+              className="xl:hidden flex items-center justify-center w-8 h-8 rounded-full text-white/80"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
             >
@@ -139,7 +139,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="glass-dark fixed top-20 left-4 right-4 z-[99] rounded-2xl p-6 md:hidden"
+            className="glass-dark fixed top-20 left-4 right-4 z-[99] rounded-2xl p-6 xl:hidden"
           >
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
