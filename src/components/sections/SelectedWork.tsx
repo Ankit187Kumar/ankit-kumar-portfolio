@@ -53,8 +53,32 @@ const projects: Project[] = [
     liveDemo: "https://holoboxar.vercel.app/",
   },
   {
-    id: "vrtraining",
+    id: "edgetechar",
     num: "03",
+    title: "EDGETECH AR — HVAC PRODUCT VISUALIZATION",
+    category: "AUGMENTED REALITY • PRODUCT VIZ",
+    description: "Tablet-based AR experience for Edgetech's Air Handling Units: point an iPad at the physical unit to see a live holographic view of its inside.",
+    longDescription: "Edgetech AR is a tablet-based Augmented Reality experience made for Edgetech, an HVAC company, to show their Air Handling Units at an exhibition. A visitor points an iPad at the physical unit and sees a live holographic view of its inside: how the unit is built, what parts it has and how it works.",
+    problem: "An AHU is a sealed metal box from the outside. Its fans, coils, filters and airflow sections stay hidden. At a busy booth, sales teams only get a few minutes per visitor, and explaining the engineering with brochures or by opening panels doesn't work well.",
+    solution: "An iPad app that places a digital twin of the AHU exactly on the real unit. When you switch on the blue x-ray mode, the outer body becomes see-through and the parts inside show up in place. Labels, a side menu and tap-to-explore callouts let the visitor explore each section on their own, so a quick look turns into a guided product walkthrough.",
+    userFlow: ["OPEN APP", "SCAN THE AHU", "DIGITAL TWIN LOCKS ONTO UNIT", "ACTIVATE X-RAY VIEW", "BROWSE INTERNAL PARTS", "TAP LABELS FOR DETAILS", "CHANGE SECTIONS FROM MENU", "RESET & RESTART"],
+    architecture: ["Unity + C# (app logic and interactions)", "AR Foundation (tracking and placement on iPad)", "Blender (modelling the AHU and its internal parts)", "Custom transparent / hologram shaders for the x-ray effect", "In-app AR interface (side panel, part labels, info callouts)", "Built on Mac, deployed to iPad"],
+    techStack: ["Unity", "C#", "AR Foundation", "Blender"],
+    contribution: "AR Developer. I built the whole experience end to end: 3D modelling in Blender, the hologram look, the UI and interactions in Unity, aligning the digital model with the real unit, and getting it running smoothly on iPad for the live event.",
+    challenges: "Keeping the overlay stable and aligned under strong booth lighting with crowds moving around. Turning technical HVAC internals into visuals a non-engineer can understand in seconds. Rendering detailed transparent 3D models without frame drops on a tablet.",
+    result: "The app was used live at the Edgetech exhibition booth. Visitors could look inside the units on their own, and the sales team had an interactive tool to explain the product in place of static displays.",
+    tags: ["Unity", "C#", "AR Foundation", "Blender"],
+    color: "#16a34a",
+    previewImage: "/projects/edgetechar.png",
+    previewVideo: "/projects/edgetechar.mp4",
+    previewVideoPoster: "/projects/edgetechar-poster.jpg",
+    extraVideos: [
+      { src: "/projects/edgetechar-2.mp4", poster: "/projects/edgetechar-2-poster.jpg", portrait: true },
+    ],
+  },
+  {
+    id: "vrtraining",
+    num: "04",
     title: "VR TRAINING — IMMERSIVE TRAINING EXPERIENCE",
     category: "VIRTUAL REALITY • TRAINING",
     description: "Immersive VR training simulation letting users practice real-world industrial procedures in a controlled virtual environment.",
@@ -74,7 +98,7 @@ const projects: Project[] = [
   },
   {
     id: "yeniai",
-    num: "04",
+    num: "05",
     title: "YENI AI — VR AI INTERVIEW",
     category: "VIRTUAL REALITY • AI INTERVIEW",
     description: "Immersive VR AI-powered interview and skill-assessment experience with realistic virtual interviewers and performance analytics.",
@@ -94,7 +118,7 @@ const projects: Project[] = [
   },
   {
     id: "nbgstarflex",
-    num: "05",
+    num: "06",
     title: "NBG STARFLEX — INTERACTIVE 3D TOUCHSCREEN CONFIGURATOR",
     category: "INTERACTIVE 3D • TOUCHSCREEN",
     description: "Interactive 3D TouchScreen product configurator for NBG's STARFLEX industrial printing machine, with modular configuration and customer enquiry flow.",
@@ -114,7 +138,7 @@ const projects: Project[] = [
   },
   {
     id: "kiosk",
-    num: "06",
+    num: "07",
     title: "AI PHOTO-TO-VIDEO KIOSK",
     category: "INTERACTIVE EXPERIENCE • AI",
     description: "Interactive 1080×1920 portrait kiosk for Holobox, tablet and exhibition environments with AI video generation.",
@@ -134,7 +158,7 @@ const projects: Project[] = [
   },
   {
     id: "handslash",
-    num: "07",
+    num: "08",
     title: "HAND SLASH QUIZ",
     category: "INTERACTIVE • COMPUTER VISION",
     description: "Beat Saber-inspired gesture-controlled quiz where users use real hands as virtual LED batons to slash correct answers.",
@@ -154,7 +178,7 @@ const projects: Project[] = [
   },
   {
     id: "handmaze",
-    num: "08",
+    num: "09",
     title: "HAND MAZE GAME",
     category: "COMPUTER VISION • INTERACTIVE",
     description: "Webcam-controlled maze game where users navigate a procedurally generated maze using real hand gestures.",
@@ -174,7 +198,7 @@ const projects: Project[] = [
   },
   {
     id: "scanner",
-    num: "09",
+    num: "10",
     title: "BUSINESS CARD SCANNER & ADMIN DASHBOARD",
     category: "MOBILE • WEB • OCR",
     description: "Unity/C# mobile app for business card scanning with OCR extraction, cloud sync, and management dashboard.",
@@ -194,7 +218,7 @@ const projects: Project[] = [
   },
   {
     id: "shopledger",
-    num: "10",
+    num: "11",
     title: "SHOPLEDGER – MULTI-SHOP BUSINESS MANAGEMENT",
     category: "FULL-STACK WEB APPLICATION",
     description: "All-in-one business suite for managing multiple shops, employees, salaries, expenses, stock, and cash flow from one dashboard.",
@@ -213,7 +237,7 @@ const projects: Project[] = [
   },
   {
     id: "teamportal",
-    num: "11",
+    num: "12",
     title: "TEAM MANAGEMENT PORTAL",
     category: "FULL-STACK WEB APPLICATION",
     description: "Team & project management dashboard for tracking employees, projects, tasks, and progress in one place.",
@@ -233,7 +257,7 @@ const projects: Project[] = [
   },
   {
     id: "rbac",
-    num: "12",
+    num: "13",
     title: "ROLE-BASED ACCESS CONTROL SYSTEM",
     category: "FULL-STACK WEB APPLICATION",
     description: "Complete user management system with dynamic role assignment, permission control, and REST API backend.",
@@ -252,7 +276,7 @@ const projects: Project[] = [
   },
   {
     id: "foodshop",
-    num: "13",
+    num: "14",
     title: "FOOD SHOP WEB PAGE",
     category: "FRONTEND / WEB",
     description: "Responsive food shop frontend with product cards, modern UI layout, and mobile-friendly design.",
@@ -275,10 +299,10 @@ const projects: Project[] = [
 const filters = ["ALL", "AR / WEBAR", "VR", "INTERACTIVE", "WEB", "AI / DATA"];
 
 const filterMap: Record<string, string[]> = {
-  ALL: ["tafear", "holoboxar", "vrtraining", "yeniai", "nbgstarflex", "kiosk", "handslash", "handmaze", "scanner", "shopledger", "teamportal", "rbac", "foodshop"],
-  "AR / WEBAR": ["tafear", "holoboxar"],
+  ALL: ["tafear", "holoboxar", "edgetechar", "vrtraining", "yeniai", "nbgstarflex", "kiosk", "handslash", "handmaze", "scanner", "shopledger", "teamportal", "rbac", "foodshop"],
+  "AR / WEBAR": ["tafear", "holoboxar", "edgetechar"],
   VR: ["vrtraining", "yeniai", "nbgstarflex"],
-  INTERACTIVE: ["kiosk", "handslash", "handmaze", "tafear", "holoboxar", "vrtraining", "yeniai", "nbgstarflex"],
+  INTERACTIVE: ["kiosk", "handslash", "handmaze", "tafear", "holoboxar", "edgetechar", "vrtraining", "yeniai", "nbgstarflex"],
   WEB: ["rbac", "foodshop", "kiosk", "teamportal", "shopledger"],
   "AI / DATA": ["kiosk", "scanner", "handslash", "handmaze", "yeniai"],
 };
