@@ -29,7 +29,50 @@ export type Project = {
   previewVideoPoster?: string;
   /** Portrait (9:16-style) recordings are height-capped and centred instead of full width. */
   previewVideoPortrait?: boolean;
+  /** Optional additional videos shown after the main one in the case study. */
+  extraVideos?: ProjectVideo[];
 };
+
+export type ProjectVideo = {
+  src: string;
+  poster?: string;
+  portrait?: boolean;
+};
+
+function CaseStudyVideo({ video, color }: { video: ProjectVideo; color: string }) {
+  if (!video.portrait) {
+    return (
+      <video
+        src={video.src}
+        poster={video.poster}
+        preload={video.poster ? "none" : undefined}
+        controls
+        playsInline
+        className="w-full rounded-xl mt-2"
+        style={{ border: `1px solid ${color}25` }}
+      />
+    );
+  }
+  return (
+    <div
+      className="flex justify-center rounded-xl mt-2 py-4 md:py-6"
+      style={{
+        background: `radial-gradient(ellipse 60% 70% at 50% 50%, ${color}22 0%, #0e1116 75%)`,
+        border: `1px solid ${color}25`,
+      }}
+    >
+      <video
+        src={video.src}
+        poster={video.poster}
+        preload={video.poster ? "none" : "metadata"}
+        controls
+        playsInline
+        className="block h-[min(72vh,760px)] w-auto max-w-full rounded-xl bg-black object-contain"
+        style={{ boxShadow: `0 20px 60px rgba(0,0,0,0.45), 0 0 40px ${color}25` }}
+      />
+    </div>
+  );
+}
 
 export default function ProjectModal({
   project,
@@ -118,36 +161,15 @@ export default function ProjectModal({
                 <p style={{ color: "#475569" }} className="text-sm leading-relaxed">
                   {project.longDescription}
                 </p>
-                {project.previewVideo && !project.previewVideoPortrait && (
-                  <video
-                    src={project.previewVideo}
-                    poster={project.previewVideoPoster}
-                    preload={project.previewVideoPoster ? "none" : undefined}
-                    controls
-                    playsInline
-                    className="w-full rounded-xl mt-2"
-                    style={{ border: `1px solid ${project.color}25` }}
+                {project.previewVideo && (
+                  <CaseStudyVideo
+                    video={{ src: project.previewVideo, poster: project.previewVideoPoster, portrait: project.previewVideoPortrait }}
+                    color={project.color}
                   />
                 )}
-                {project.previewVideo && project.previewVideoPortrait && (
-                  <div
-                    className="flex justify-center rounded-xl mt-2 py-4 md:py-6"
-                    style={{
-                      background: `radial-gradient(ellipse 60% 70% at 50% 50%, ${project.color}22 0%, #0e1116 75%)`,
-                      border: `1px solid ${project.color}25`,
-                    }}
-                  >
-                    <video
-                      src={project.previewVideo}
-                      poster={project.previewVideoPoster}
-                      preload={project.previewVideoPoster ? "none" : "metadata"}
-                      controls
-                      playsInline
-                      className="block h-[min(72vh,760px)] w-auto max-w-full rounded-xl bg-black object-contain"
-                      style={{ boxShadow: `0 20px 60px rgba(0,0,0,0.45), 0 0 40px ${project.color}25` }}
-                    />
-                  </div>
-                )}
+                {project.extraVideos?.map((v) => (
+                  <CaseStudyVideo key={v.src} video={v} color={project.color} />
+                ))}
                 <div className="flex flex-wrap gap-2 pt-2">
                   {project.tags.map((t) => (
                     <span key={t} className="tech-tag">{t}</span>
