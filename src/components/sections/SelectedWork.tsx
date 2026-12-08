@@ -50,6 +50,7 @@ const projects: Project[] = [
     previewVideo: "/projects/holoboxar.mp4",
     previewVideoPoster: "/projects/holoboxar-poster.jpg",
     previewVideoPortrait: true,
+    liveDemo: "https://holoboxar.vercel.app/",
   },
   {
     id: "vrtraining",
