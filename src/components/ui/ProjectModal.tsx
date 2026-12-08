@@ -25,6 +25,10 @@ export type Project = {
   tags: string[];
   previewImage?: string;
   previewVideo?: string;
+  /** Optional poster frame; when set the video is not downloaded until played. */
+  previewVideoPoster?: string;
+  /** Portrait (9:16-style) recordings are height-capped and centred instead of full width. */
+  previewVideoPortrait?: boolean;
 };
 
 export default function ProjectModal({
@@ -114,14 +118,35 @@ export default function ProjectModal({
                 <p style={{ color: "#475569" }} className="text-sm leading-relaxed">
                   {project.longDescription}
                 </p>
-                {project.previewVideo && (
+                {project.previewVideo && !project.previewVideoPortrait && (
                   <video
                     src={project.previewVideo}
+                    poster={project.previewVideoPoster}
+                    preload={project.previewVideoPoster ? "none" : undefined}
                     controls
                     playsInline
                     className="w-full rounded-xl mt-2"
                     style={{ border: `1px solid ${project.color}25` }}
                   />
+                )}
+                {project.previewVideo && project.previewVideoPortrait && (
+                  <div
+                    className="flex justify-center rounded-xl mt-2 py-4 md:py-6"
+                    style={{
+                      background: `radial-gradient(ellipse 60% 70% at 50% 50%, ${project.color}22 0%, #0e1116 75%)`,
+                      border: `1px solid ${project.color}25`,
+                    }}
+                  >
+                    <video
+                      src={project.previewVideo}
+                      poster={project.previewVideoPoster}
+                      preload={project.previewVideoPoster ? "none" : "metadata"}
+                      controls
+                      playsInline
+                      className="block h-[min(72vh,760px)] w-auto max-w-full rounded-xl bg-black object-contain"
+                      style={{ boxShadow: `0 20px 60px rgba(0,0,0,0.45), 0 0 40px ${project.color}25` }}
+                    />
+                  </div>
                 )}
                 <div className="flex flex-wrap gap-2 pt-2">
                   {project.tags.map((t) => (

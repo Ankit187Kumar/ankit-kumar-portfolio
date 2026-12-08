@@ -30,8 +30,30 @@ const projects: Project[] = [
     previewVideo: "/projects/TafeAR.mp4",
   },
   {
-    id: "vrtraining",
+    id: "holoboxar",
     num: "02",
+    title: "HOLOBOX AR — WEBAR HOLOGRAPHIC DISPLAY EXPERIENCE",
+    category: "AUGMENTED REALITY • WEBAR",
+    description: "Browser-based WebAR experience that places a life-size Holobox 911 holographic display in your space, with live video content, colour themes and gesture controls.",
+    longDescription: "Holobox AR is a markerless WebAR product experience for the Holobox 911 — a life-size holographic display used for AI assistants, brand activations and exhibitions. Opened straight from a link on a phone, it scans the floor, lets the user place a true-to-scale 2 m Holobox in their own room, and plays real Holobox content on its screen. Users can rotate, resize, recolour the cabinet and switch between client showcase videos, all without installing an app.",
+    problem: "A Holobox is a large, premium physical unit that is hard to ship for demos. Brochures and flat videos do not convey its real size, presence or how client content looks on the display inside an actual venue, which slows down sales conversations.",
+    solution: "Built a WebAR configurator that runs in the mobile browser using world tracking (SLAM). A 3D model of the Holobox is anchored to the floor at real scale, with a live video texture mapped exactly onto its display area. Users can switch showcase content (NBS / Telangana Police), pick White, Gray or Golden finishes, and adjust placement with touch gestures and on-screen controls.",
+    userFlow: ["OPEN LINK ON PHONE", "MODEL PRELOADS", "TAP START", "SCAN THE FLOOR", "TAP TO PLACE HOLOBOX", "VIDEO PLAYS ON SCREEN", "ROTATE / PINCH TO RESIZE", "SWITCH CONTENT & COLOUR", "RESET / EXPLORE AGAIN"],
+    architecture: ["A-Frame + Three.js (3D Scene & Rendering)", "8th Wall Engine (World Tracking / SLAM)", "GLB 3D Model (Holobox 911 Cabinet)", "Video Texture (Content on Holographic Screen)", "Material System (White / Gray / Golden Finishes)", "Touch Gestures (Rotate, Pinch-Scale, Twist)", "Mobile AR UI (Controls, Content Switcher, Status)", "Vercel (Static Hosting & Caching)"],
+    techStack: ["A-Frame", "Three.js", "8th Wall", "WebAR", "JavaScript", "Vercel"],
+    contribution: "Sole WebAR developer — built the complete browser AR experience: floor detection and tap-to-place, real-scale model fitting, video-on-screen mapping, cabinet colour system, gesture and button controls, content switching with audio handling, model preloading with progress, and Vercel deployment.",
+    challenges: "Keeping a large 3D model stable and correctly scaled on the floor in a mobile browser, aligning the video texture precisely to the cabinet's screen area without distortion, and handling mobile autoplay and audio restrictions while keeping the experience smooth on mid-range phones.",
+    result: "An instant, app-free AR demo that lets clients see a life-size Holobox 911 with their own content in their real space — turning a heavy physical product into a shareable link for sales and exhibitions.",
+    tags: ["A-Frame", "Three.js", "8th Wall", "WebAR", "JavaScript"],
+    color: "#0072ff",
+    previewImage: "/projects/holoboxar.png",
+    previewVideo: "/projects/holoboxar.mp4",
+    previewVideoPoster: "/projects/holoboxar-poster.jpg",
+    previewVideoPortrait: true,
+  },
+  {
+    id: "vrtraining",
+    num: "03",
     title: "VR TRAINING — IMMERSIVE TRAINING EXPERIENCE",
     category: "VIRTUAL REALITY • TRAINING",
     description: "Immersive VR training simulation letting users practice real-world industrial procedures in a controlled virtual environment.",
@@ -51,7 +73,7 @@ const projects: Project[] = [
   },
   {
     id: "yeniai",
-    num: "03",
+    num: "04",
     title: "YENI AI — VR AI INTERVIEW",
     category: "VIRTUAL REALITY • AI INTERVIEW",
     description: "Immersive VR AI-powered interview and skill-assessment experience with realistic virtual interviewers and performance analytics.",
@@ -71,7 +93,7 @@ const projects: Project[] = [
   },
   {
     id: "nbgstarflex",
-    num: "04",
+    num: "05",
     title: "NBG STARFLEX — INTERACTIVE 3D TOUCHSCREEN CONFIGURATOR",
     category: "INTERACTIVE 3D • TOUCHSCREEN",
     description: "Interactive 3D TouchScreen product configurator for NBG's STARFLEX industrial printing machine, with modular configuration and customer enquiry flow.",
@@ -91,7 +113,7 @@ const projects: Project[] = [
   },
   {
     id: "kiosk",
-    num: "05",
+    num: "06",
     title: "AI PHOTO-TO-VIDEO KIOSK",
     category: "INTERACTIVE EXPERIENCE • AI",
     description: "Interactive 1080×1920 portrait kiosk for Holobox, tablet and exhibition environments with AI video generation.",
@@ -111,7 +133,7 @@ const projects: Project[] = [
   },
   {
     id: "handslash",
-    num: "06",
+    num: "07",
     title: "HAND SLASH QUIZ",
     category: "INTERACTIVE • COMPUTER VISION",
     description: "Beat Saber-inspired gesture-controlled quiz where users use real hands as virtual LED batons to slash correct answers.",
@@ -131,7 +153,7 @@ const projects: Project[] = [
   },
   {
     id: "handmaze",
-    num: "07",
+    num: "08",
     title: "HAND MAZE GAME",
     category: "COMPUTER VISION • INTERACTIVE",
     description: "Webcam-controlled maze game where users navigate a procedurally generated maze using real hand gestures.",
@@ -151,7 +173,7 @@ const projects: Project[] = [
   },
   {
     id: "scanner",
-    num: "08",
+    num: "09",
     title: "BUSINESS CARD SCANNER & ADMIN DASHBOARD",
     category: "MOBILE • WEB • OCR",
     description: "Unity/C# mobile app for business card scanning with OCR extraction, cloud sync, and management dashboard.",
@@ -171,7 +193,7 @@ const projects: Project[] = [
   },
   {
     id: "shopledger",
-    num: "09",
+    num: "10",
     title: "SHOPLEDGER – MULTI-SHOP BUSINESS MANAGEMENT",
     category: "FULL-STACK WEB APPLICATION",
     description: "All-in-one business suite for managing multiple shops, employees, salaries, expenses, stock, and cash flow from one dashboard.",
@@ -190,7 +212,7 @@ const projects: Project[] = [
   },
   {
     id: "teamportal",
-    num: "10",
+    num: "11",
     title: "TEAM MANAGEMENT PORTAL",
     category: "FULL-STACK WEB APPLICATION",
     description: "Team & project management dashboard for tracking employees, projects, tasks, and progress in one place.",
@@ -210,7 +232,7 @@ const projects: Project[] = [
   },
   {
     id: "rbac",
-    num: "11",
+    num: "12",
     title: "ROLE-BASED ACCESS CONTROL SYSTEM",
     category: "FULL-STACK WEB APPLICATION",
     description: "Complete user management system with dynamic role assignment, permission control, and REST API backend.",
@@ -229,7 +251,7 @@ const projects: Project[] = [
   },
   {
     id: "foodshop",
-    num: "12",
+    num: "13",
     title: "FOOD SHOP WEB PAGE",
     category: "FRONTEND / WEB",
     description: "Responsive food shop frontend with product cards, modern UI layout, and mobile-friendly design.",
@@ -252,10 +274,10 @@ const projects: Project[] = [
 const filters = ["ALL", "AR / WEBAR", "VR", "INTERACTIVE", "WEB", "AI / DATA"];
 
 const filterMap: Record<string, string[]> = {
-  ALL: ["tafear", "vrtraining", "yeniai", "nbgstarflex", "kiosk", "handslash", "handmaze", "scanner", "shopledger", "teamportal", "rbac", "foodshop"],
-  "AR / WEBAR": ["tafear"],
+  ALL: ["tafear", "holoboxar", "vrtraining", "yeniai", "nbgstarflex", "kiosk", "handslash", "handmaze", "scanner", "shopledger", "teamportal", "rbac", "foodshop"],
+  "AR / WEBAR": ["tafear", "holoboxar"],
   VR: ["vrtraining", "yeniai", "nbgstarflex"],
-  INTERACTIVE: ["kiosk", "handslash", "handmaze", "tafear", "vrtraining", "yeniai", "nbgstarflex"],
+  INTERACTIVE: ["kiosk", "handslash", "handmaze", "tafear", "holoboxar", "vrtraining", "yeniai", "nbgstarflex"],
   WEB: ["rbac", "foodshop", "kiosk", "teamportal", "shopledger"],
   "AI / DATA": ["kiosk", "scanner", "handslash", "handmaze", "yeniai"],
 };
